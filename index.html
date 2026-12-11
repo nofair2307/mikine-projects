@@ -1,0 +1,325 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>MIKINE | 自律システムと星空体験の会社</title>
+<meta name="claude:search" content="MIKINE（ミキネ）の公式コーポレートサイト。防衛分野の自律システム向けソフトウェアとフィジカルAIを開発し、星空観賞会も運営する会社を紹介します。夜空をイメージしたダークなデザインで、スマホではボトムナビとスワイプ操作に対応します。">
+<meta name="theme-color" content="#050816">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,500;1,300;1,500&family=Shippori+Mincho+B1:wght@500;800&family=Space+Mono:wght@400;700&family=Zen+Kaku+Gothic+New:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#06070b;--bg2:#0d1020;--card:rgba(255,255,255,.025);--line:rgba(236,235,230,.16);--tx:#ecebe6;--mu:#a3a5ad;--ac:#d9b978;--ac2:#8fa8ff;--star:236,235,230;--serif:"Shippori Mincho B1","Hiragino Mincho ProN","Yu Mincho",serif;--disp:"Cormorant Garamond","Shippori Mincho B1",serif;--mono:"Space Mono",ui-monospace,monospace;--sans:"Zen Kaku Gothic New","Hiragino Sans","Noto Sans JP",system-ui,sans-serif;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);color-scheme:dark}
+@media (prefers-color-scheme:light){:root:not([data-theme="dark"]){--bg:#f3f1ea;--bg2:#e6e3d8;--card:rgba(0,0,0,.025);--line:rgba(10,12,20,.18);--tx:#0b0d16;--mu:#555866;--ac:#7d5c1c;--ac2:#2b3fa8;--star:10,12,30;color-scheme:light}}
+:root[data-theme="dark"]{--bg:#06070b;--bg2:#0d1020;--card:rgba(255,255,255,.025);--line:rgba(236,235,230,.16);--tx:#ecebe6;--mu:#a3a5ad;--ac:#d9b978;--ac2:#8fa8ff;--star:236,235,230}
+*,*::before,*::after{box-sizing:inherit}
+html{scroll-behavior:smooth;scroll-padding-top:calc(env(safe-area-inset-top,0px) + 72px);height:100%;-webkit-text-size-adjust:100%}
+body{margin:0;min-height:100%;counter-reset:sec;background:radial-gradient(90% 60% at 80% -5%,color-mix(in srgb,var(--ac2) 16%,transparent),transparent 60%),radial-gradient(120% 80% at 50% 110%,var(--bg2),var(--bg) 60%) var(--bg);color:var(--tx);font:400 16px/2 var(--sans);overflow-x:hidden;letter-spacing:.02em}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);background:var(--bg);z-index:30}
+#sky{position:fixed;inset:0;width:100%;height:100%;z-index:0;pointer-events:none;opacity:.8}
+header{position:sticky;top:env(safe-area-inset-top,0px);z-index:20;display:flex;align-items:center;justify-content:space-between;padding:14px clamp(18px,4vw,56px);backdrop-filter:blur(16px) saturate(1.3);-webkit-backdrop-filter:blur(16px) saturate(1.3);background:color-mix(in srgb,var(--bg) 55%,transparent);border-bottom:1px solid var(--line)}
+.logo{font-family:var(--disp);font-weight:500;letter-spacing:.34em;font-size:1.3rem;color:var(--tx);text-decoration:none}
+.logo i{font-style:normal;color:var(--ac)}
+nav.top{display:flex;gap:2px}
+nav.top a{font-family:var(--mono);color:var(--mu);text-decoration:none;font-size:.68rem;letter-spacing:.14em;padding:8px 12px;transition:.3s;position:relative}
+nav.top a::after{content:"";position:absolute;left:12px;right:12px;bottom:2px;height:1px;background:var(--ac);transform:scaleX(0);transform-origin:left;transition:transform .4s}
+nav.top a:hover,nav.top a.on{color:var(--tx)}
+nav.top a:hover::after,nav.top a.on::after{transform:scaleX(1)}
+.cta{font-family:var(--mono);background:var(--tx);color:var(--bg);border:1px solid var(--tx);border-radius:0;padding:12px 26px;font-weight:700;font-size:.74rem;letter-spacing:.18em;cursor:pointer;text-decoration:none;display:inline-block;transition:.35s}
+.cta:hover{background:transparent;color:var(--tx)}
+.ghost{font-family:var(--mono);border:1px solid var(--line);color:var(--tx);padding:12px 26px;text-decoration:none;font-size:.74rem;letter-spacing:.18em;transition:.35s}
+.ghost:hover{border-color:var(--ac);color:var(--ac)}
+main{position:relative;z-index:1}
+section{padding:clamp(80px,11vw,160px) clamp(20px,5vw,72px);max-width:1280px;margin:0 auto}
+.eyebrow{font-family:var(--mono);color:var(--ac);letter-spacing:.28em;font-size:.68rem;font-weight:400;text-transform:uppercase;display:flex;align-items:center;gap:14px}
+.eyebrow::before{counter-increment:sec;content:"0" counter(sec);color:var(--tx);opacity:.5}
+.eyebrow::after{content:"";height:1px;width:56px;background:var(--line)}
+.hero .eyebrow::before{content:none;counter-increment:none}
+h1,h2,h3{line-height:1.4;margin:0;font-family:var(--serif);font-weight:800}
+h1{font-size:clamp(1.9rem,5.4vw,4.2rem);letter-spacing:.06em;font-weight:500}
+h2{font-size:clamp(1.8rem,4.6vw,3.4rem);margin:18px 0 26px;letter-spacing:.05em}
+h3{font-size:1.18rem;margin-bottom:10px;letter-spacing:.06em}
+.grad{color:var(--ac);font-weight:800}
+p{margin:0 0 1.1em;color:var(--mu)}
+.lead{font-size:clamp(.98rem,2.2vw,1.12rem);max-width:42em;color:color-mix(in srgb,var(--tx) 78%,var(--mu))}
+.hero{min-height:calc(100dvh - 60px);display:flex;flex-direction:column;justify-content:flex-end;gap:26px;padding-bottom:clamp(48px,7vw,90px)}
+.wm{font-family:var(--disp);font-weight:300;font-size:clamp(3.4rem,21.5vw,17.5rem);line-height:.82;letter-spacing:.04em;margin:0 0 -.02em -.04em;background:linear-gradient(180deg,var(--tx) 25%,transparent 108%);-webkit-background-clip:text;background-clip:text;color:transparent;user-select:none}
+.hero .btns{display:flex;gap:14px;flex-wrap:wrap;margin-top:6px}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));margin-top:34px;border-top:1px solid var(--line)}
+.stat{padding:20px 16px 4px 0}
+.stat b{display:block;font-family:var(--serif);font-size:1.45rem;font-weight:500;color:var(--tx);line-height:1.5}
+.stat span{font-family:var(--mono);font-size:.64rem;letter-spacing:.08em;color:var(--mu);line-height:1.6;display:block}
+.mq{position:relative;z-index:1;overflow:hidden;border-block:1px solid var(--line);padding:18px 0;white-space:nowrap}
+.mq div{display:inline-block;font-family:var(--disp);font-style:italic;font-weight:300;font-size:clamp(1.6rem,4vw,2.8rem);letter-spacing:.08em;color:var(--tx);animation:mq 38s linear infinite}
+.mq span{color:var(--ac);margin:0 .9em;font-style:normal}
+@keyframes mq{to{transform:translateX(-50%)}}
+.grid{display:grid;gap:0 40px;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));margin-top:34px}
+.card{padding:26px 0 22px;border-top:1px solid var(--line);background:none;transition:.4s}
+.card:hover{border-top-color:var(--ac);padding-left:10px}
+.card p:last-child{margin:0}
+.tag{display:inline-block;font-family:var(--mono);font-size:.62rem;letter-spacing:.16em;padding:3px 0;color:var(--ac);margin:0 8px 10px 0;text-transform:uppercase}
+.pill3{display:grid;gap:0;grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr));margin-top:36px;border:1px solid var(--line)}
+.big{padding:36px 30px 30px;border-right:1px solid var(--line);position:relative;overflow:hidden;transition:background .5s}
+.big:hover{background:var(--card)}
+.big .n{font-family:var(--disp);font-style:italic;font-weight:300;font-size:5.5rem;color:var(--ac);line-height:.9;margin-bottom:18px}
+ul.ck{list-style:none;padding:0;margin:0 0 1.2em}
+ul.ck li{padding:7px 0 7px 26px;position:relative;color:var(--mu)}
+ul.ck li::before{content:"";position:absolute;left:0;top:19px;width:14px;height:1px;background:var(--ac)}
+.steps{counter-reset:s;display:grid;gap:0;margin-top:28px;border-top:1px solid var(--line)}
+.steps li{list-style:none;counter-increment:s;padding:22px 0 22px 76px;border-bottom:1px solid var(--line);position:relative;color:var(--mu)}
+.steps li::before{content:"0" counter(s);position:absolute;left:0;top:14px;font-family:var(--disp);font-style:italic;font-weight:300;font-size:2.4rem;color:var(--ac);line-height:1.4}
+.steps b{color:var(--tx);display:block;font-family:var(--serif);font-size:1.05rem;letter-spacing:.06em}
+.snap{display:grid;grid-auto-flow:column;grid-auto-columns:min(80%,330px);gap:26px;overflow-x:auto;scroll-snap-type:x mandatory;padding:4px 4px 18px;margin:28px -4px 0;scrollbar-width:none;overscroll-behavior-x:contain}
+.snap::-webkit-scrollbar{display:none}
+.snap>*{scroll-snap-align:start}
+@media (min-width:900px){.snap{grid-auto-flow:row;grid-auto-columns:auto;grid-template-columns:repeat(3,1fr);overflow:visible;gap:0 40px}}
+table{width:100%;border-collapse:collapse;margin-top:26px}
+th,td{padding:20px 12px 20px 0;border-bottom:1px solid var(--line);text-align:left;vertical-align:top;font-size:.95rem}
+th{width:9em;font-family:var(--mono);font-size:.68rem;letter-spacing:.16em;color:var(--ac);font-weight:400;white-space:nowrap}
+td{color:var(--mu)}
+.scroll{overflow-x:auto;border-top:1px solid var(--line)}
+details{border-bottom:1px solid var(--line);padding:2px 0}
+details:first-of-type{border-top:1px solid var(--line)}
+summary{cursor:pointer;padding:20px 0;font-family:var(--serif);font-weight:500;font-size:1.05rem;list-style:none;display:flex;justify-content:space-between;gap:12px;letter-spacing:.05em}
+summary::-webkit-details-marker{display:none}
+summary::after{content:"+";color:var(--ac);font-family:var(--mono);font-size:1.3rem;line-height:1;transition:transform .35s}
+details[open] summary::after{transform:rotate(45deg)}
+details p{padding-bottom:10px;max-width:44em}
+.note{border:1px solid var(--line);border-left:2px solid var(--ac);padding:22px 26px;background:var(--card);margin:30px 0}
+footer{position:relative;z-index:1;text-align:center;padding:60px 20px 130px;color:var(--mu);font-family:var(--mono);font-size:.68rem;letter-spacing:.12em;line-height:2.2;border-top:1px solid var(--line)}
+.dock{display:none}
+dialog{border:1px solid var(--line);border-bottom:0;border-radius:0;background:var(--bg2);color:var(--tx);width:min(560px,100%);max-width:100%;margin:auto auto 0;padding:28px 22px calc(28px + env(safe-area-inset-bottom,0px))}
+dialog::backdrop{background:rgba(0,0,0,.65);backdrop-filter:blur(5px)}
+dialog[open]{animation:up .45s cubic-bezier(.2,.9,.2,1)}
+@keyframes up{from{transform:translateY(100%)}}
+dialog a.row{display:flex;justify-content:space-between;padding:18px 0;border-bottom:1px solid var(--line);color:var(--tx);text-decoration:none;font-family:var(--serif)}
+dialog a.row::after{content:"→";color:var(--ac)}
+dialog button.x{float:right;background:none;border:0;color:var(--mu);font-size:1.6rem;cursor:pointer}
+.rv{opacity:0;transform:translateY(30px);transition:opacity .9s,transform .9s}
+.rv.in{opacity:1;transform:none}
+@supports (animation-timeline:view()){.rv{opacity:1;transform:none;transition:none;animation:rise linear both;animation-timeline:view();animation-range:entry 0% cover 26%}@keyframes rise{from{opacity:0;transform:translateY(46px)}to{opacity:1;transform:none}}
+.wm{animation:wmv linear both;animation-timeline:scroll();animation-range:0 90vh}@keyframes wmv{to{transform:translateY(-6vh) scale(1.05);opacity:.15}}}
+@media (max-width:820px){
+nav.top,header .cta{display:none}
+header{justify-content:center}
+body{font-size:15px;line-height:1.95}
+.big{border-right:0;border-bottom:1px solid var(--line)}
+.big:last-child{border-bottom:0}
+.dock{display:flex;position:fixed;left:50%;transform:translateX(-50%);bottom:calc(env(safe-area-inset-bottom,0px) + 12px);z-index:40;gap:0;padding:5px;border:1px solid var(--line);background:color-mix(in srgb,var(--bg) 65%,transparent);backdrop-filter:blur(24px) saturate(1.5);-webkit-backdrop-filter:blur(24px) saturate(1.5);box-shadow:0 14px 44px rgba(0,0,0,.5);max-width:calc(100% - 20px)}
+.dock a,.dock button{border:0;background:none;color:var(--mu);font-family:var(--serif);font-weight:500;font-size:.78rem;padding:10px 12px;text-decoration:none;cursor:pointer;min-height:44px;display:grid;place-items:center;transition:.3s;letter-spacing:.06em}
+.dock a.on{background:var(--tx);color:var(--bg)}
+.dock button{color:var(--ac);border-left:1px solid var(--line)}
+th{white-space:normal;width:6.5em}
+.steps li{padding-left:60px}
+footer{padding-bottom:150px}
+}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important;scroll-behavior:auto!important}.rv{opacity:1;transform:none}}
+</style>
+
+</head>
+<body>
+<canvas id="sky"></canvas>
+<header>
+<a class="logo" href="#top">MIK<i>I</i>NE</a>
+<nav class="top" id="tn">
+<a href="#about">企業理念</a><a href="#business">事業</a><a href="#software">ソフトウェア</a><a href="#stars">星空観賞会</a><a href="#company">会社概要</a><a href="#faq">FAQ</a>
+</nav>
+<a class="cta" href="#contact" data-sheet>お問い合わせ</a>
+</header>
+
+<main id="top">
+<section class="hero">
+<div class="eyebrow">Autonomy × Physical AI × Starlight</div>
+<div class="wm" aria-hidden="true">MIKINE</div>
+<h1>技術で、<span class="grad">空</span>を守り、<br>空を<span class="grad">ひらく</span>。</h1>
+<p class="lead">MIKINE（ミキネ）は、自律システムとフィジカルAIのソフトウェアを開発するテクノロジー企業であり、同時に、人々が満天の星空と出会う場をつくるアクティビティ企業です。「見上げる夜空」と「飛び立つ機体」。一見遠い二つの領域を、空への敬意という一本の線でつなぎます。</p>
+<div class="btns"><a class="cta" href="#business">事業を見る</a><a class="ghost" href="#stars">星空観賞会について</a></div>
+<div class="stats">
+<div class="stat"><b>2</b><span>事業の柱（ソフトウェア／アクティビティ）</span></div>
+<div class="stat"><b>人が最終判断</b><span>責任ある運用の基本原則</span></div>
+<div class="stat"><b>PC×スマホ</b><span>どの画面でも最適化された体験</span></div>
+<div class="stat"><b>2026</b><span>設立準備開始</span></div>
+</div>
+</section>
+
+<div class="mq" aria-hidden="true"><div>AUTONOMY<span>✦</span>PHYSICAL AI<span>✦</span>STARGAZING<span>✦</span>RESPONSIBLE ENGINEERING<span>✦</span>AUTONOMY<span>✦</span>PHYSICAL AI<span>✦</span>STARGAZING<span>✦</span>RESPONSIBLE ENGINEERING<span>✦</span>AUTONOMY<span>✦</span>PHYSICAL AI<span>✦</span>STARGAZING<span>✦</span>RESPONSIBLE ENGINEERING<span>✦</span>AUTONOMY<span>✦</span>PHYSICAL AI<span>✦</span>STARGAZING<span>✦</span>RESPONSIBLE ENGINEERING<span>✦</span></div></div>
+
+<section id="about" class="rv">
+<div class="eyebrow">Philosophy</div>
+<h2>私たちが大切にしていること</h2>
+<p class="lead">人類は何千年も空を見上げてきました。星で季節を知り、旅の方角を決め、物語を紡ぎました。そして今、空は新しい意味を持つ場所になっています。MIKINEは、その両方の意味に誠実に向き合うことを会社のはじまりに据えました。</p>
+<div class="grid">
+<div class="card"><h3>空への敬意</h3><p>星空を愛する心と、空を飛ぶ機械をつくる責任感。どちらも「空」という共有財への敬意から生まれると私たちは考えています。</p></div>
+<div class="card"><h3>人間中心の技術</h3><p>どれほどAIが進化しても、重大な判断は人間が担うべきだという立場をとります。技術は人の意思決定を支える存在であり、置き換えるものではありません。</p></div>
+<div class="card"><h3>透明性と説明責任</h3><p>何をつくり、誰に提供し、どんな制約のもとで運用するのか。守れる範囲で、できる限り明確に言葉にします。</p></div>
+<div class="card"><h3>小さく速く、深く</h3><p>少人数のチームで素早く試作し、検証し、改善する。そのうえで、一つ一つの機能を深く掘り下げて品質に変えます。</p></div>
+</div>
+</section>
+
+<section id="business" class="rv">
+<div class="eyebrow">Business</div>
+<h2>三つの領域、二つの事業</h2>
+<p class="lead">ソフトウェア事業では「防衛分野の自律システム」と「フィジカルAI」を、アクティビティ事業では「星空観賞会」を展開します。</p>
+<div class="pill3">
+<div class="big"><div class="n">01</div><h3>防衛分野向け自律システムソフトウェア</h3><p>無人機をはじめとする自律システムの制御・状況認識・任務管理を支えるソフトウェアを、法令と国際ルールを守る形で開発します。</p></div>
+<div class="big"><div class="n">02</div><h3>フィジカルAI</h3><p>カメラやセンサーで世界を理解し、ロボットや機体など実世界の機械を賢く動かすAIを開発し、産業・防災・インフラ点検などへ展開します。</p></div>
+<div class="big"><div class="n">03</div><h3>星空観賞会</h3><p>光害の少ない場所で、専門ガイドとともに天体を観察する体験型イベント。初心者や家族連れでも安心して楽しめる設計です。</p></div>
+</div>
+</section>
+
+<section id="software" class="rv">
+<div class="eyebrow">Software Division</div>
+<h2>ソフトウェア事業 — 詳細</h2>
+<p class="lead">自律システムとフィジカルAIは、どちらも「認識して、判断して、動く」という共通の骨格を持っています。MIKINEはこの共通基盤を一つのソフトウェア資産として育て、二つの分野に展開します。</p>
+
+<h3 style="margin-top:36px">共通プラットフォーム</h3>
+<div class="snap">
+<div class="card"><span class="tag">Perception</span><h3>認識</h3><p>カメラ・LiDAR・慣性センサーなど複数のセンサー情報を統合し、周囲の状況を理解するための認識ソフトウェア層。悪天候や夜間など厳しい条件での頑健性を重視します。</p></div>
+<div class="card"><span class="tag">Planning</span><h3>計画・判断支援</h3><p>目的に対して、安全で効率的な行動計画を立てる層。選択肢と根拠を人間に分かりやすく提示し、運用者の判断を支援します。</p></div>
+<div class="card"><span class="tag">Control</span><h3>制御</h3><p>計画を実際の動きに変換する層。通信が途切れた場合に安全側へ移行する動作や、運用上の制限区域を守る仕組みを標準で備えます。</p></div>
+<div class="card"><span class="tag">Simulation</span><h3>シミュレーション</h3><p>現実で試す前に、仮想環境で大量の検証を行う基盤。品質向上と安全性確認、事故の未然防止に役立てます。</p></div>
+<div class="card"><span class="tag">Operations</span><h3>運用管理</h3><p>ログの記録、操作履歴の監査、権限管理、ソフトウェア更新を一元管理する運用層。後から検証できる状態を保ちます。</p></div>
+<div class="card"><span class="tag">Edge</span><h3>エッジ実行</h3><p>機体や機器の上で直接AIを動かす軽量実行環境。通信に依存しない低遅延な動作を実現します。</p></div>
+</div>
+
+<h3 style="margin-top:44px">1. 防衛分野向け自律システムソフトウェア</h3>
+<p>国の安全保障を担う公的機関や、その認可を受けた事業者に向けて、無人システムの運用を支えるソフトウェアを開発する構想です。具体的な提供先・仕様・性能は機微な情報となるため、本サイトでは公開しません。</p>
+<ul class="ck">
+<li>任務計画・状況把握・運用管理など、人間の運用者を支援するソフトウェアの開発</li>
+<li>通信障害や想定外の状況で安全側へ移行するフェイルセーフ設計</li>
+<li>操作と判断の履歴を残す監査機能による、事後検証が可能な運用</li>
+<li>試験・訓練向けのシミュレーション環境の整備</li>
+</ul>
+<div class="note"><b style="color:var(--tx)">責任ある開発の原則</b><p style="margin:.6em 0 0">私たちは、人命に関わる最終的な判断を人間が行う「有意な人間の関与」を設計の前提とします。また、外国為替及び外国貿易法をはじめとする輸出管理・安全保障貿易管理、防衛装備移転に関する政府の方針、国際人道法その他の適用法令を遵守し、必要な許可・認可を取得したうえでのみ事業を行います。提供先の確認と用途の審査を厳格に行い、法令や原則に反するおそれのある案件はお引き受けしません。</p></div>
+
+<h3 style="margin-top:36px">2. フィジカルAI</h3>
+<p>フィジカルAIとは、画面の中だけでなく、現実の物理世界で見て、考えて、動くAIのことです。工場、倉庫、農地、災害現場など、人手不足や危険を伴う現場で力を発揮します。</p>
+<div class="grid">
+<div class="card"><h3>産業・物流</h3><p>ピッキング、仕分け、搬送など、ロボットの動作を学習によって柔軟にするAI。環境が変わっても再調整の手間を減らします。</p></div>
+<div class="card"><h3>防災・インフラ点検</h3><p>橋梁、送電設備、ダムなど、人が近づきにくい場所の点検を無人機やロボットで支援し、異常の兆候をAIが見つけます。</p></div>
+<div class="card"><h3>農業・自然環境</h3><p>作物の生育把握や、野生動物・自然環境のモニタリング。観測データを分析し、現場の判断を後押しします。</p></div>
+<div class="card"><h3>研究・開発支援</h3><p>大学や研究機関、企業の研究開発に向けて、ロボット制御と学習の基盤を提供し、共同研究にも取り組みます。</p></div>
+</div>
+
+<h3 style="margin-top:36px">開発の進め方</h3>
+<ol class="steps" style="padding:0">
+<li><b>課題の定義</b>現場の方と対話し、「本当に解決したいこと」を言語化します。</li>
+<li><b>プロトタイプ</b>シミュレーションで素早く試作し、短い周期で改善します。</li>
+<li><b>実機検証</b>安全な環境で段階的に実機試験を行い、記録を残します。</li>
+<li><b>審査と導入</b>法令・倫理・安全性の審査を経て導入し、運用後も継続的に改善します。</li>
+</ol>
+</section>
+
+<section id="stars" class="rv">
+<div class="eyebrow">Activity Division</div>
+<h2>星空観賞会 — 詳細</h2>
+<p class="lead">街の明かりから離れ、頭上いっぱいに広がる天の川や星座、惑星を、専門ガイドとともにゆっくり味わう夜のイベントです。「知識がなくても楽しい」「また見たくなる」を目標にしています。</p>
+<div class="grid">
+<div class="card"><h3>観賞会の内容</h3><ul class="ck"><li>肉眼での星座・天の川の観察とガイド解説</li><li>望遠鏡による月・惑星・星団の観察</li><li>星にまつわる神話や歴史のお話</li><li>スマホでの星空撮影のコツ講座</li></ul></div>
+<div class="card"><h3>こんな方におすすめ</h3><ul class="ck"><li>家族や友人、恋人との特別な夜を過ごしたい方</li><li>星に興味はあるが何から始めればよいか分からない方</li><li>企業・団体の研修やチームビルディング</li><li>旅行者・宿泊施設との連携企画</li></ul></div>
+<div class="card"><h3>安全と快適さ</h3><ul class="ck"><li>少人数制で、スタッフが常に同行</li><li>防寒具や赤色ライトの貸し出しを検討</li><li>天候不良時の延期・中止の基準を事前案内</li><li>子ども連れ向けのゆったりプラン</li></ul></div>
+</div>
+<h3 style="margin-top:36px">当日の流れ（例）</h3>
+<ol class="steps" style="padding:0">
+<li><b>集合・受付</b>日没前に集合し、注意事項と夜の過ごし方を説明します。</li>
+<li><b>暗順応</b>目が暗さに慣れるまでの時間に、星空の基礎をお話しします。</li>
+<li><b>肉眼観察</b>ガイドがレーザーポインターで星座を案内し、天の川を探します。</li>
+<li><b>望遠鏡観察</b>その季節の見どころ（月、惑星、星団など）を順番にのぞきます。</li>
+<li><b>撮影・交流</b>思い出の一枚を撮り、温かい飲み物とともに感想を共有します。</li>
+</ol>
+<div class="note">開催地・日程・料金は現在準備中です。公開次第、本ページとお知らせでご案内します。事前予約制を予定しています。</div>
+</section>
+
+<section class="rv">
+<div class="eyebrow">Synergy</div>
+<h2>なぜ「星空」と「テクノロジー」なのか</h2>
+<p class="lead">星空の観測は、遠くの小さな光から情報を読み取る営みです。自律システムやフィジカルAIも、センサーが捉えた断片的な情報から世界を理解します。観測する心とつくる技術は同じ根っこを持っています。星空観賞会での気づきや出会いはものづくりの感性を育て、ソフトウェア事業の技術は観賞会の体験（星の自動案内や、天候・視界の予測など）を進化させます。二つの事業は互いを高め合います。</p>
+</section>
+
+<section id="company" class="rv">
+<div class="eyebrow">Company</div>
+<h2>会社概要</h2>
+<div class="scroll"><table>
+<tr><th>会社名</th><td>MIKINE（ミキネ）</td></tr>
+<tr><th>代表者</th><td>小野田 大地</td></tr>
+<tr><th>設立</th><td>準備中</td></tr>
+<tr><th>所在地</th><td>準備中</td></tr>
+<tr><th>事業内容</th><td>1. 防衛分野向け自律システムソフトウェアの企画・開発<br>2. フィジカルAIソフトウェアの企画・開発<br>3. 星空観賞会の企画・運営</td></tr>
+<tr><th>遵守方針</th><td>関係法令、輸出管理、国際人道法、情報セキュリティおよび個人情報保護の遵守</td></tr>
+<tr><th>連絡先</th><td>準備中（お問い合わせ窓口を整備次第、掲載します）</td></tr>
+</table></div>
+</section>
+
+<section class="rv">
+<div class="eyebrow">Roadmap</div>
+<h2>これからの歩み</h2>
+<ol class="steps" style="padding:0">
+<li><b>Phase 1 — 設立準備</b>法人設立、事業計画の策定、公式サイト公開、必要な許認可の調査。</li>
+<li><b>Phase 2 — 星空観賞会の開始</b>試験開催、ガイド育成、運営ノウハウの蓄積。</li>
+<li><b>Phase 3 — フィジカルAIの試作</b>共通基盤の構築、産業・点検分野での実証、研究機関との連携。</li>
+<li><b>Phase 4 — 防衛分野の展開</b>法令に基づく審査・許認可を経て、適格な提供先に向けた開発を段階的に進めます。</li>
+</ol>
+</section>
+
+<section id="faq" class="rv">
+<div class="eyebrow">FAQ</div>
+<h2>よくあるご質問</h2>
+<details><summary>MIKINEはどんな会社ですか？</summary><p>自律システムとフィジカルAIのソフトウェア開発、そして星空観賞会の運営を行う会社です。</p></details>
+<details><summary>防衛分野の事業は、どのように責任を担保しますか？</summary><p>人間が最終判断を行う設計、提供先と用途の審査、輸出管理を含む法令遵守、操作履歴の監査を柱とします。基準に合わない案件はお受けしません。</p></details>
+<details><summary>星空観賞会は雨や曇りの場合どうなりますか？</summary><p>事前に延期・中止の基準をご案内します。天候による場合の振替や返金方法は、開催情報の公開時にあわせてお知らせします。</p></details>
+<details><summary>共同研究や取材、協業の相談はできますか？</summary><p>歓迎します。お問い合わせ窓口の整備後、フォームやメールでご連絡いただけます。</p></details>
+<details><summary>採用はしていますか？</summary><p>設立準備段階のため、現時点で募集はありません。今後、エンジニアや星空ガイドを募集する際に本サイトでお知らせします。</p></details>
+</section>
+
+<section id="contact" class="rv" style="text-align:center">
+<div class="eyebrow">Contact</div>
+<h2>夜空の向こうへ、いっしょに。</h2>
+<p class="lead" style="margin-inline:auto">事業のご相談、星空観賞会への参加希望、取材、協業など、お気軽にご連絡ください。</p>
+<button class="cta" data-sheet>お問い合わせを開く</button>
+</section>
+</main>
+
+<footer>© 2026 MIKINE. All rights reserved.<br>本サイトの内容は設立準備段階のものであり、予告なく変更される場合があります。</footer>
+
+<nav class="dock" id="dk">
+<a href="#about">理念</a><a href="#business">事業</a><a href="#software">開発</a><a href="#stars">星空</a><a href="#company">会社</a>
+<button data-sheet aria-label="お問い合わせ">連絡</button>
+</nav>
+
+<dialog id="sheet">
+<button class="x" id="cx" aria-label="閉じる">×</button>
+<h3>お問い合わせ</h3>
+<p style="margin-bottom:6px">窓口は準備中です。公開までしばらくお待ちください。</p>
+<a class="row" href="#faq">よくある質問を見る</a>
+<a class="row" href="#stars">星空観賞会の詳細を見る</a>
+</dialog>
+
+<script>
+(function(){
+var c=document.getElementById("sky"),x=c.getContext("2d"),S=[],W,H,px=0,py=0,sy=0,dpr=Math.min(window.devicePixelRatio||1,2);
+var rm=window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+function size(){W=innerWidth;H=innerHeight;c.width=W*dpr;c.height=H*dpr;x.setTransform(dpr,0,0,dpr,0,0);var n=Math.round(W*H/5500);S=[];for(var i=0;i<n;i++)S.push({x:Math.random()*W,y:Math.random()*H,r:Math.random()*1.4+.2,z:Math.random()*.9+.1,p:Math.random()*6.28,s:Math.random()*.02+.005})}
+function col(){return getComputedStyle(document.documentElement).getPropertyValue("--star").trim()||"255,255,255"}
+var rgb=col();
+function draw(){x.clearRect(0,0,W,H);for(var i=0;i<S.length;i++){var s=S[i];s.p+=s.s;var a=.35+.65*Math.abs(Math.sin(s.p));var X=(s.x+px*s.z*18+W*10)%W,Y=(s.y-sy*s.z*.12+py*s.z*18+H*100)%H;x.fillStyle="rgba("+rgb+","+a.toFixed(2)+")";x.beginPath();x.arc(X,Y,s.r,0,6.28);x.fill()}
+if(!rm)requestAnimationFrame(draw)}
+addEventListener("resize",size);
+addEventListener("scroll",function(){sy=scrollY;if(rm)draw()},{passive:true});
+addEventListener("pointermove",function(e){px=(e.clientX/W-.5);py=(e.clientY/H-.5)},{passive:true});
+addEventListener("deviceorientation",function(e){if(e.gamma==null)return;px=Math.max(-.5,Math.min(.5,e.gamma/60));py=Math.max(-.5,Math.min(.5,(e.beta-45)/90))},{passive:true});
+matchMedia("(prefers-color-scheme: light)").addEventListener("change",function(){setTimeout(function(){rgb=col()},50)});
+size();draw();
+if(!CSS.supports("animation-timeline","view()")){var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add("in");io.unobserve(e.target)}})},{threshold:.12});document.querySelectorAll(".rv").forEach(function(el){io.observe(el)})}
+var links=[].slice.call(document.querySelectorAll("#tn a,#dk a")),secs=["about","business","software","stars","company","faq"].map(function(i){return document.getElementById(i)});
+var so=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){links.forEach(function(a){a.classList.toggle("on",a.getAttribute("href")==="#"+e.target.id)})}})},{rootMargin:"-40% 0px -55% 0px"});
+secs.forEach(function(s){if(s)so.observe(s)});
+var d=document.getElementById("sheet");
+document.querySelectorAll("[data-sheet]").forEach(function(b){b.addEventListener("click",function(e){e.preventDefault();if(navigator.vibrate)navigator.vibrate(12);d.showModal()})});
+document.getElementById("cx").addEventListener("click",function(){d.close()});
+d.addEventListener("click",function(e){if(e.target===d)d.close()});
+d.querySelectorAll("a").forEach(function(a){a.addEventListener("click",function(){d.close()})});
+})();
+</script>
+</body>
+</html>
